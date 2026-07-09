@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生命树祷告平台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="mark-trunk"></span>
+          <span class="mark-leaf l1"></span>
+          <span class="mark-leaf l2"></span>
+          <span class="mark-leaf l3"></span>
+          <span class="mark-leaf l4"></span>
+        </div>
+        <div>
+          <h1>生命树祷告平台</h1>
+          <p>他像一棵树栽在溪水旁，按时候结果子，叶子也不枯干。诗篇 1:3</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" aria-label="通知">🔔<span>3</span></button>
+        <button class="icon-button" aria-label="日历">📅</button>
+        <div class="user-pill">
+          <div class="avatar avatar-cross"></div>
+          <span>主内平安，张姊妹</span>
+          <b>⌄</b>
+        </div>
+      </div>
+    </header>
+
+    <aside class="sidebar">
+      <nav>
+        <button class="nav-item active" data-section="my-prayers">🌿 <span>我的祷告</span></button>
+        <button class="nav-item" data-section="timeline">⏳ <span>祷告时间轴</span></button>
+        <button class="nav-item" data-section="community">🤲 <span>代祷广场</span></button>
+        <button class="nav-item" data-section="testimony">📖 <span>见证分享</span></button>
+        <button class="nav-item" data-section="groups">👥 <span>群组</span></button>
+        <button class="nav-item" data-section="settings">⚙️ <span>设置</span></button>
+      </nav>
+      <div class="verse-card">
+        <div class="bible-illustration"><span></span></div>
+        <p>“你们祈求，<br>就给你们；<br>寻找，就寻见；<br>叩门，就给你们开门。”</p>
+        <strong>马太福音 7:7</strong>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <section class="tree-panel" id="my-prayers">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">🌱 我的祷告树</span>
+            <h2>按祷告日期查看每一个祷告与应允</h2>
+          </div>
+          <div class="filters" role="tablist" aria-label="筛选祷告状态">
+            <button class="filter active" data-filter="all">全部</button>
+            <button class="filter" data-filter="代祷中">代祷中</button>
+            <button class="filter" data-filter="等待回应">等待回应</button>
+            <button class="filter" data-filter="已应允">已应允</button>
+          </div>
+        </div>
+
+        <div class="tree-stage">
+          <div class="sun-glow"></div>
+          <div class="floating-leaves" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="tree-crown"></div>
+          <div class="tree-trunk"></div>
+          <div class="branch branch-left top"></div>
+          <div class="branch branch-right top"></div>
+          <div class="branch branch-left bottom"></div>
+          <div class="branch branch-right bottom"></div>
+          <div class="timeline-label">最近</div>
+          <div id="timeline" class="timeline"></div>
+          <div class="tree-ground"></div>
+          <div class="tree-quote">耶和华必成全关乎我的事。诗篇 138:8</div>
+          <button class="primary-action" id="openPrayerModal">＋ 发起新的祷告</button>
+        </div>
+      </section>
+
+      <section class="right-panel" id="community">
+        <article class="side-card intercession-card">
+          <div class="card-head">
+            <h3>弟兄姐妹代祷</h3>
+            <a href="#">查看全部 ›</a>
+          </div>
+          <p class="muted">32 位弟兄姐妹正在为你代祷</p>
+          <div class="avatar-row" id="avatarRow"></div>
+          <div class="stats-grid">
+            <div><span>🙏</span><strong id="totalIntercessions">58</strong><small>总代祷次数</small></div>
+            <div><span>💬</span><strong>23</strong><small>留言祝福</small></div>
+          </div>
+          <div class="button-row">
+            <button class="solid-btn" id="prayForAll">🙏 我要代祷</button>
+            <button class="outline-btn">💬 留言鼓励</button>
+          </div>
+        </article>
+
+        <article class="side-card request-card">
+          <div class="card-head">
+            <h3>最新代祷需求</h3>
+            <a href="#">查看更多 ›</a>
+          </div>
+          <div id="requestList" class="request-list"></div>
+          <button class="link-action" id="openPublicRequest">＋ 发布代祷需求</button>
+        </article>
+
+        <article class="side-card testimony-card" id="testimony">
+          <div class="card-head">
+            <h3>见证分享</h3>
+            <a href="#">查看更多 ›</a>
+          </div>
+          <div id="testimonyList" class="testimony-list"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close-modal" id="closePrayerModal" aria-label="关闭">×</button>
+      <div class="modal-title">
+        <span>🌿</span>
+        <div>
+          <h2 id="modalTitle">记录新的祷告</h2>
+          <p>把祷告种下，也记录上帝如何让它结果。</p>
+        </div>
+      </div>
+      <form id="prayerForm">
+        <label>
+          祷告标题
+          <input required name="title" placeholder="例如：为家人健康祷告" />
+        </label>
+        <label>
+          祷告内容
+          <textarea required name="body" rows="4" placeholder="写下你的祷告、需要代祷的事项或经文提醒"></textarea>
+        </label>
+        <div class="form-grid">
+          <label>
+            祷告日期
+            <input required name="prayerDate" type="date" />
+          </label>
+          <label>
+            状态
+            <select name="status">
+              <option>代祷中</option>
+              <option>等待回应</option>
+              <option>已应允</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          应允日期（若已应允）
+          <input name="answeredDate" type="date" />
+        </label>
+        <label>
+          可见范围
+          <select name="visibility">
+            <option value="公开">公开给弟兄姐妹代祷</option>
+            <option value="群组">只给小组看见</option>
+            <option value="私人">仅自己可见</option>
+          </select>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="outline-btn" id="cancelPrayer">取消</button>
+          <button type="submit" class="solid-btn">保存祷告</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <template id="prayerCardTemplate">
+    <article class="prayer-card">
+      <div class="status-row">
+        <span class="symbol"></span>
+        <span class="status-pill"></span>
+      </div>
+      <h3></h3>
+      <p class="date prayer-date"></p>
+      <p class="date answered-date"></p>
+      <p class="body-text"></p>
+      <div class="card-footer">
+        <span class="small-avatars"></span>
+        <button class="mini-btn pray-btn">🙏 代祷</button>
+        <button class="mini-btn answer-btn">标记应允</button>
+        <span class="comments">💬 0</span>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
